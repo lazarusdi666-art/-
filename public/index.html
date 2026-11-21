@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>BLADE & MEMORY | Barber Dossier (9:16 TMA)</title>
+  <style>
+    /* =====================================================================
+       SKOLKOVO / TELEGRAM MINI APP LUXURY DESIGN SYSTEM (9:16 STRICT)
+       ===================================================================== */
+    :root {
+      --bg-space: #07080b;
+      --bg-phone: #0e1017;
+      --bg-surface: #151822;
+      --bg-surface-elevated: #1b1f2c;
+      --bg-glass: rgba(21, 24, 34, 0.78);
+      --bg-glass-card: rgba(27, 31, 44, 0.65);
+      
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(245, 158, 11, 0.4);
+      --border-glow: #f59e0b;
+
+      --gold: #f59e0b;
+      --gold-dark: #d97706;
+      --gold-light: #fbbf24;
+      --gold-glow: rgba(245, 158, 11, 0.28);
+
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.25);
+      --rose: #f43f5e;
+      --sky: #38bdf8;
+
+      --text-white: #ffffff;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-dim: #64748b;
+
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+
+      --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-space);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+      background-image: 
+        radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    /* 9:16 DEVICE WRAPPER */
+    .device-container {
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      max-height: 880px;
+      aspect-ratio: 9 / 16;
+      background-color: var(--bg-phone);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 80px -10px rgba(0, 0, 0, 0.9), 0 0 40px var(--gold-glow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 480px), (max-height: 700px) {
+      .device-container {
+        max-width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* TELEGRAM APP HEADER */
+    .tma-header {
+      background: rgba(14, 16, 23, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .tma-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tma-close-btn {
+      color: var(--sky);
+      font-size: 14px;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .tma-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tma-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-white);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .verified-badge {
+      color: #3b82f6;
+      font-size: 12px;
+    }
+
+    .tma-subtitle {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    /* ROLE TOGGLE IN HEADER */
+    .role-pill-switch {
+      background: #08090d;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .role-pill-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .role-pill-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    }
+
+    /* SCROLLABLE VIEWPORT (9:16 CONTENT) */
+    .viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .viewport::-webkit-scrollbar {
+      width: 4px;
+    }
+    .viewport::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+
+    /* LUXURY CARDS */
+    .tma-card {
+      background: var(--bg-glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .tma-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tma-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-white);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+    }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+    }
+
+    .badge-dim {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* HERO BANNER (MASTER OR CLIENT) */
+    .hero-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 16px var(--gold-glow);
+      flex-shrink: 0;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.2;
+    }
+
+    .hero-handle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .hero-stats {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* INPUTS & SELECTS */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+    }
+
+    .tma-input, .tma-select, .tma-textarea {
+      background: #0b0d13;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-white);
+      font-size: 13px;
+      font-family: inherit;
+      padding: 10px 12px;
+      outline: none;
+      transition: all 0.2s;
+      width: 100%;
+    }
+
+    .tma-input:focus, .tma-select:focus, .tma-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .tma-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    /* CHIP SELECTORS */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-item {
+      background: #0c0e14;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .chip-item:hover {
+      border-color: var(--gold);
+      color: var(--text-white);
+    }
+
+    .chip-item.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* BUTTONS */
+    .tma-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tma-btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000;
+      box-shadow: 0 4px 18px var(--gold-glow);
+    }
+
+    .tma-btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45);
+    }
+
+    .tma-btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--emerald-glow);
+    }
+
+    .tma-btn-subtle {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .tma-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* SERVICES CARDS */
+    .services-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-item {
+      background: #0c0e14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .service-item:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .service-item.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .service-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .service-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .service-desc {
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .service-right {
+      text-align: right;
+    }
+
+    .service-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .service-time {
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    /* TIME SLOTS */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .slot-pill {
+      background: #0b0d13;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .slot-pill:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--text-white);
+    }
+
+    .slot-pill.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #000;
+      font-weight: 900;
+    }
+
+    .slot-pill:disabled {
+      opacity: 0.3;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* GOLD CHEAT SHEET SPOTLIGHT */
+    .cheat-spotlight {
+      background: linear-gradient(145deg, #181c28, #11141e);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 0 30px var(--gold-glow);
+    }
+
+    .cheat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cheat-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+    }
+
+    .cheat-text {
+      font-size: 12px;
+      color: var(--text-white);
+      line-height: 1.4;
+    }
+
+    .hook-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 3px solid var(--emerald);
+      padding: 8px 10px;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      font-size: 12px;
+      color: #a7f3d0;
+      line-height: 1.35;
+    }
+
+    /* VOICE RECORDER */
+    .voice-box {
+      background: #090b10;
+      border: 1px dashed var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-mic {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mic.recording {
+      animation: pulse 1s infinite;
+      background: #dc2626;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* BOTTOM TABBAR (TELEGRAM NAVIGATION) */
+    .tabbar {
+      height: 64px;
+      background: rgba(14, 16, 23, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 0 4px;
+      flex-shrink: 0;
+      z-index: 50;
+    }
+
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      padding: 6px 0;
+    }
+
+    .tab-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      transition: all 0.15s;
+    }
+
+    .tab-item:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-item.active {
+      color: var(--gold);
+    }
+
+    .tab-item.active svg {
+      transform: translateY(-2px);
+      stroke: var(--gold);
+    }
+
+    /* TELEGRAM TOAST PUSH */
+    .tg-toast-box {
+      position: absolute;
+      top: 60px;
+      left: 12px;
+      right: 12px;
+      background: #171d2b;
+      border: 1px solid #3b82f6;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+      animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: auto;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tg-toast-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .tg-toast-body {
+      font-size: 11px;
+      color: var(--text-primary);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .tg-toast-cheat {
+      font-size: 10px;
+      color: #cbd5e1;
+      background: rgba(0,0,0,0.3);
+      padding: 5px 8px;
+      border-radius: var(--radius-xs);
+      margin-top: 4px;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STRICT 9:16 TELEGRAM MINI APP CONTAINER -->
+  <div class="device-container">
+
+    <!-- TELEGRAM APP BAR (TOP) -->
+    <header class="tma-header">
+      <div class="tma-left">
+        <button class="tma-close-btn" onclick="showToast('Telegram', 'Закрытие мини-приложения')">✕</button>
+        <div class="tma-title-wrap">
+          <div class="tma-title">
+            BLADE & MEMORY <span class="verified-badge">✓</span>
+          </div>
+          <div class="tma-subtitle">PERSONAL BARBER CRM</div>
+        </div>
+      </div>
+
+      <!-- Quick Role Toggle -->
+      <div class="role-pill-switch">
+        <button id="btnRoleClient" class="role-pill-btn active" onclick="switchRole('client')">
+          Клиент
+        </button>
+        <button id="btnRoleBarber" class="role-pill-btn" onclick="switchRole('barber')">
+          Мастер
+        </button>
+      </div>
+    </header>
+
+    <!-- FLOATING TOAST -->
+    <div id="toastContainer"></div>
+
+    <!-- MAIN SCROLLABLE VIEWPORT (9:16) -->
+    <main class="viewport" id="viewport">
+
+      <!-- ============================================== -->
+      <!-- TAB 1: 📅 ЗАПИСЬ (BOOKING) -->
+      <!-- ============================================== -->
+      <section id="pane-booking" class="tab-pane">
+        
+        <!-- Master Card -->
+        <div class="tma-card">
+          <div class="hero-profile">
+            <img class="hero-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="Master">
+            <div class="hero-info">
+              <div class="hero-name">Макс «Бритва»</div>
+              <div class="hero-handle">@max_razor • Top Barber</div>
+              <div class="hero-stats">⭐ 5.0 (420+ отзывов) • Соло-мастер</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Select Service -->
+        <div class="tma-card">
+          <div class="tma-card-header">
+            <div class="tma-card-title">✂️ 1. Выберите услугу</div>
+            <span class="badge badge-gold">Цены мастера</span>
+          </div>
+
+          <div class="services-stack" id="servicesStack">
+            <div class="service-item selected" data-id="1" data-price="2000" data-title="Мужская авторская стрижка">
+              <div class="service-left">
+                <div class="service-name">✂️ Мужская авторская стрижка</div>
+                <div class="service-desc">Мытье, подбор формы, ножницы, машинка, стайлинг</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">2 000 ₽</div>
+                <div class="service-time">50 мин</div>
+              </div>
+            </div>
+
+            <div class="service-item" data-id="2" data-price="2800" data-title="Стрижка + Борода">
+              <div class="service-left">
+                <div class="service-name">✂️🧔 Стрижка + Борода</div>
+                <div class="service-desc">Комплекс: стрижка, распаривание, контур лезвием</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">2 800 ₽</div>
+                <div class="service-time">80 мин</div>
+              </div>
+            </div>
+
+            <div class="service-item" data-id="3" data-price="1400" data-title="Моделирование бороды">
+              <div class="service-left">
+                <div class="service-name">🧔 Борода & Усы</div>
+                <div class="service-desc">Архитектура бороды, шейвер, масло и бальзам</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">1 400 ₽</div>
+                <div class="service-time">40 мин</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Select Date & Slots -->
+        <div class="tma-card">
+          <div class="tma-card-header">
+            <div class="tma-card-title">📅 2. Дата и время</div>
+            <span class="badge badge-emerald">Сегодня / Завтра</span>
+          </div>
+
+          <!-- Date Chips -->
+          <div class="chips-row" id="dateChips">
+            <span class="chip-item active" data-date="2026-11-21">Сегодня</span>
+            <span class="chip-item" data-date="2026-11-22">Завтра</span>
+            <span class="chip-item" data-date="2026-11-23">Послезавтра</span>
+          </div>
+
+          <!-- Time Slots -->
+          <div class="field-group" style="margin-top: 6px;">
+            <label class="field-label">Свободные слоты</label>
+            <div class="slots-grid" id="slotsGrid">
+              <button class="slot-pill" data-slot="10:00">10:00</button>
+              <button class="slot-pill" data-slot="11:30">11:30</button>
+              <button class="slot-pill" data-slot="13:00">13:00</button>
+              <button class="slot-pill" data-slot="14:30">14:30</button>
+              <button class="slot-pill selected" data-slot="16:00">16:00</button>
+              <button class="slot-pill" data-slot="17:30">17:30</button>
+              <button class="slot-pill" data-slot="19:00">19:00</button>
+              <button class="slot-pill" data-slot="20:30">20:30</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Пожелание к визиту</label>
+            <input type="text" id="bookingNoteInput" class="tma-input" placeholder="Например: обновить шегги, убрать объем">
+          </div>
+
+          <button id="btnConfirmBooking" class="tma-btn tma-btn-gold" onclick="submitBookingAction()">
+            ⚡ Записаться на 16:00 (2 000 ₽)
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 2: 👤 АНКЕТА КЛИЕНТА (CLIENT PROFILE) -->
+      <!-- ============================================== -->
+      <section id="pane-profile" class="tab-pane hidden">
+        
+        <!-- Client Profile Hero -->
+        <div class="tma-card">
+          <div class="hero-profile">
+            <img class="hero-avatar" id="clientAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Client">
+            <div class="hero-info">
+              <div class="hero-name" id="clientName">Дев</div>
+              <div class="hero-handle" id="clientHandle">@dev_customs</div>
+              <div class="hero-stats">VIP Постоянник • 4 визита в базе</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hair Profile -->
+        <div class="tma-card">
+          <div class="tma-card-header">
+            <div class="tma-card-title">💇 Моя прическа & Длина</div>
+            <span class="badge badge-gold">Видит мастер</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Стиль стрижки</label>
+            <input type="text" id="hairStyleInput" class="tma-input" value="Шегги (удлиненная рваная)">
+            <div class="chips-row" style="margin-top: 4px;">
+              <span class="chip-item active" onclick="setHair('Шегги (удлиненная рваная)')">Шегги</span>
+              <span class="chip-item" onclick="setHair('Low Skin Fade')">Low Fade</span>
+              <span class="chip-item" onclick="setHair('Текстурный Кроп')">Кроп</span>
+              <span class="chip-item" onclick="setHair('Side Part Классика')">Side Part</span>
+              <span class="chip-item" onclick="setHair('Маллет')">Маллет</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div class="field-group">
+              <label class="field-label">Длина</label>
+              <select id="hairLengthSelect" class="tma-select">
+                <option value="Средняя (до мочек ушей)" selected>Средняя</option>
+                <option value="Короткая (fade)">Короткая</option>
+                <option value="Удлиненная">Удлиненная</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Структура</label>
+              <select id="hairStructureSelect" class="tma-select">
+                <option value="Прямые, густые" selected>Прямые густые</option>
+                <option value="Волнистые">Волнистые</option>
+                <option value="Жесткие">Жесткие</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service & Vibe Preferences -->
+        <div class="tma-card">
+          <div class="tma-card-header">
+            <div class="tma-card-title">☕ Напиток & Вайб общения</div>
+            <span class="badge badge-emerald">Персональный кайф</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Любимый напиток при встрече</label>
+            <input type="text" id="beverageInput" class="tma-input" value="☕ Горячий американо без сахара">
+            <div class="chips-row" style="margin-top: 4px;">
+              <span class="chip-item active" onclick="setBev('☕ Горячий американо без сахара')">Американо</span>
+              <span class="chip-item" onclick="setBev('🥛 Капучино на обычном')">Капучино</span>
+              <span class="chip-item" onclick="setBev('💧 Вода с газом и льдом')">Вода с газом</span>
+              <span class="chip-item" onclick="setBev('🥃 Виски с колой')">Виски</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Вайб диалога в кресле</label>
+            <select id="vibeSelect" class="tma-select">
+              <option value="Под настроение (проекты, железо, жизнь)" selected>⚡ Под настроение (проекты, железо)</option>
+              <option value="💬 Обожаю поболтать обо всем">💬 Обожаю поболтать</option>
+              <option value="🔇 Предпочитаю тишину и релакс">🔇 В тишине / релакс</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Темы для разговора (увлечения)</label>
+            <div class="chips-row" id="interestChips">
+              <span class="chip-item active">IT / Код</span>
+              <span class="chip-item active">Мотоциклы</span>
+              <span class="chip-item active">Винил / Музыка</span>
+              <span class="chip-item active">Качалка</span>
+              <span class="chip-item active">Нейросети</span>
+              <span class="chip-item">Татуировки</span>
+              <span class="chip-item">Авто</span>
+            </div>
+          </div>
+
+          <button class="tma-btn tma-btn-gold" onclick="saveProfileNotification()">
+            💾 Сохранить анкету
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 3: ⚡ ШПАРГАЛКА МАСТЕРА (BARBER VIEW) -->
+      <!-- ============================================== -->
+      <section id="pane-barber" class="tab-pane hidden">
+        
+        <!-- SPOTLIGHT CHEAT SHEET -->
+        <div class="cheat-spotlight">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" style="width: 48px; height: 48px; border-radius: var(--radius-sm); border: 2px solid var(--gold); object-fit: cover;">
+              <div>
+                <div style="font-size: 15px; font-weight: 800; color: #fff;">Дев (@dev_customs)</div>
+                <div style="font-size: 11px; color: var(--gold); font-weight: 700;">СЕЙЧАС В КРЕСЛЕ • 15:30</div>
+              </div>
+            </div>
+            <span class="badge badge-gold">ШПАРГАЛКА</span>
+          </div>
+
+          <div class="cheat-row">
+            <div class="cheat-tag">☕ Напиток при встрече</div>
+            <div class="cheat-text" style="color: #fef08a; font-weight: 700;">☕ Американо без сахара (налить перед посадкой!)</div>
+          </div>
+
+          <div class="cheat-row">
+            <div class="cheat-tag">✂️ Что стригли в прошлый раз (Тех-карта)</div>
+            <div class="cheat-text" id="cheatTechText">
+              Шегги: убрали 2 см с макушки ножницами, сохранили удлиненные виски за ушами. Челку не филировать! Укладка: солевой спрей + матовая глина.
+            </div>
+          </div>
+
+          <div class="cheat-row">
+            <div class="cheat-tag">🗣️ О чем говорили в прошлый раз</div>
+            <div class="cheat-text" id="cheatConvText">
+              Собирал конвейер для Shorts, выбирал эндуро мотоцикл и виниловый проигрыватель Pro-Ject.
+            </div>
+          </div>
+
+          <div class="hook-banner" id="cheatHookText">
+            💡 <strong>Крючок для начала диалога:</strong> «Дев, здорова! Ну что, взял в итоге вертушку для винила или мотик оформил?»
+          </div>
+
+          <button class="tma-btn tma-btn-emerald" onclick="scrollToPostCut()">
+            ✂️ Зафиксировать итог стрижки
+          </button>
+        </div>
+
+        <!-- POST-CUT VOICE & FORM -->
+        <div class="tma-card" id="postCutCard">
+          <div class="tma-card-header">
+            <div class="tma-card-title">🎙️ Зафиксировать визит в досье</div>
+            <span class="badge badge-emerald">Post-Cut CRM</span>
+          </div>
+
+          <!-- Voice-to-CRM Box -->
+          <div class="voice-box">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--gold);">ГОЛОСОВАЯ ЗАМЕТКА БАРБЕРА</span>
+              <button class="btn-mic" id="btnMic" onclick="toggleVoiceRecording()">
+                🎙️ <span id="micText">Записать голос</span>
+              </button>
+            </div>
+
+            <button class="tma-btn tma-btn-subtle" style="font-size: 11px; padding: 6px;" onclick="loadPresetVoiceNote()">
+              💡 Вставить тестовую надиктованную заметку
+            </button>
+
+            <textarea id="voiceTranscriptInput" class="tma-textarea" style="min-height: 55px;" placeholder="Транскрипт голосовой заметки..."></textarea>
+
+            <button class="tma-btn tma-btn-gold" style="font-size: 12px; padding: 8px;" onclick="parseVoiceAI()">
+              ⚡ ИИ-разбор: разложить на технику и факты
+            </button>
+          </div>
+
+          <!-- Technical Notes -->
+          <div class="field-group">
+            <label class="field-label">1. Техническая карта (что сделали руками)</label>
+            <textarea id="postCutTech" class="tma-textarea">Шегги: убрали 2 см с макушки, виски оставили мягкими ножницами, челку не филировали. Укладка: солевой спрей + матовая глина.</textarea>
+          </div>
+
+          <!-- Conversation Notes -->
+          <div class="field-group">
+            <label class="field-label">2. О чем говорили / Новые факты о клиенте</label>
+            <textarea id="postCutConv" class="tma-textarea">Купил эндуро мотоцикл, на выходных собирается на трек. Проект по видео растет, планирует отпуск в Сочи в следующем месяце.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div class="field-group">
+              <label class="field-label">Повторить через</label>
+              <input type="text" id="postCutNext" class="tma-input" value="Через 3–4 недели">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Оценка</label>
+              <select class="tma-select">
+                <option>⭐⭐⭐⭐⭐ Топ</option>
+                <option>⭐⭐⭐⭐ Хорошо</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="tma-btn tma-btn-emerald" onclick="saveVisitAction()">
+            💾 Сохранить стрижку в досье Дева
+          </button>
+        </div>
+
+        <!-- Today's Queue -->
+        <div class="tma-card">
+          <div class="tma-card-header">
+            <div class="tma-card-title">💈 Записи на сегодня</div>
+            <span class="badge badge-dim">3 клиента</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="service-item selected">
+              <div class="service-left">
+                <div class="service-name">Дев (@dev_customs)</div>
+                <div class="service-desc">Шегги • Американо • 15:30</div>
+              </div>
+              <span class="badge badge-gold">В КРЕСЛЕ</span>
+            </div>
+
+            <div class="service-item">
+              <div class="service-left">
+                <div class="service-name">Артем Воронов (@artem_voron)</div>
+                <div class="service-desc">Low Fade + Кроп • Вода с газом • 17:00</div>
+              </div>
+              <span class="badge badge-emerald">ОЖИДАЕТСЯ</span>
+            </div>
+
+            <div class="service-item">
+              <div class="service-left">
+                <div class="service-name">Марк Левин (@mark_lev)</div>
+                <div class="service-desc">Side Part Классика • Виски • 18:30</div>
+              </div>
+              <span class="badge badge-emerald">ОЖИДАЕТСЯ</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 4: 📜 ИСТОРИЯ ВИЗИТОВ (TIMELINE) -->
+      <!-- ============================================== -->
+      <section id="pane-history" class="tab-pane hidden">
+        <div class="tma-card">
+          <div class="tma-card-header">
+            <div class="tma-card-title">📜 История стрижек & Формулы</div>
+            <span class="badge badge-gold">Архив Дева</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;" id="historyList">
+            
+            <!-- Visit 1 -->
+            <div style="background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ 28 октября 2026</span>
+                <span class="badge badge-emerald">⭐⭐⭐⭐⭐</span>
+              </div>
+              <div style="font-size: 12px; color: var(--text-primary); line-height: 1.4;">
+                <strong style="color: var(--gold);">Формула мастера:</strong> Шегги: убрали 2 см с макушки для легкости, сохранили удлиненные виски за ушами. Текстура рваная, челку не филировали.
+              </div>
+              <div style="font-size: 11px; color: var(--text-dim);">
+                <strong>О чем говорили:</strong> Автоматизация фабрики видео, выбор эндуро мотоцикла, покупка проигрывателя винила.
+              </div>
+            </div>
+
+            <!-- Visit 2 -->
+            <div style="background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ 30 сентября 2026</span>
+                <span class="badge badge-emerald">⭐⭐⭐⭐⭐</span>
+              </div>
+              <div style="font-size: 12px; color: var(--text-primary); line-height: 1.4;">
+                <strong style="color: var(--gold);">Формула мастера:</strong> Переход с длинных волос на шегги. Задали общую форму, виски мягкие ножницами, бритвой почистили только шею.
+              </div>
+              <div style="font-size: 11px; color: var(--text-dim);">
+                <strong>О чем говорили:</strong> Первый визит Дева. Разговорились про татуировки, музыку и японские автомобили.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM TABBAR (STRICT 9:16 TELEGRAM NAVIGATION) -->
+    <nav class="tabbar">
+      <button class="tab-item active" data-pane="pane-booking" onclick="switchPane('pane-booking', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Запись</span>
+      </button>
+
+      <button class="tab-item" data-pane="pane-profile" onclick="switchPane('pane-profile', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Анкета</span>
+      </button>
+
+      <button class="tab-item" data-pane="pane-barber" onclick="switchPane('pane-barber', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Шпаргалка</span>
+      </button>
+
+      <button class="tab-item" data-pane="pane-history" onclick="switchPane('pane-history', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>История</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- SCRIPT LOGIC (INLINE & RESILIENT) -->
+  <script>
+    // Tab switching
+    function switchPane(paneId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(paneId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('viewport').scrollTop = 0;
+    }
+
+    // Role switcher
+    function switchRole(role) {
+      const btnClient = document.getElementById('btnRoleClient');
+      const btnBarber = document.getElementById('btnRoleBarber');
+
+      if (role === 'client') {
+        btnClient.classList.add('active');
+        btnBarber.classList.remove('active');
+        const bookingTab = document.querySelector('[data-pane="pane-booking"]');
+        switchPane('pane-booking', bookingTab);
+        showToast('🧔 Клиент', 'Режим клиента: анкета, выбор стрижки и онлайн-запись.');
+      } else {
+        btnBarber.classList.add('active');
+        btnClient.classList.remove('active');
+        const barberTab = document.querySelector('[data-pane="pane-barber"]');
+        switchPane('pane-barber', barberTab);
+        showToast('💈 Барбер', 'Режим мастера: открыта шпаргалка перед креслом и голосовая фиксация!');
+      }
+    }
+
+    // Hair and Beverage Setters
+    function setHair(val) {
+      document.getElementById('hairStyleInput').value = val;
+    }
+    function setBev(val) {
+      document.getElementById('beverageInput').value = val;
+    }
+
+    // Toggle active chip style
+    document.querySelectorAll('.chip-item').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (chip.parentElement.id === 'dateChips') {
+          chip.parentElement.querySelectorAll('.chip-item').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+        } else if (chip.parentElement.id === 'interestChips') {
+          chip.classList.toggle('active');
+        }
+      });
+    });
+
+    // Slot selection
+    document.querySelectorAll('.slot-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-pill').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const time = btn.dataset.slot;
+        document.getElementById('btnConfirmBooking').textContent = `⚡ Записаться на ${time} (2 000 ₽)`;
+      });
+    });
+
+    // Service selection
+    document.querySelectorAll('.service-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.service-item').forEach(s => s.classList.remove('selected'));
+        item.classList.add('selected');
+        const price = item.dataset.price;
+        const selectedSlot = document.querySelector('.slot-pill.selected')?.dataset.slot || '16:00';
+        document.getElementById('btnConfirmBooking').textContent = `⚡ Записаться на ${selectedSlot} (${Number(price).toLocaleString('ru-RU')} ₽)`;
+      });
+    });
+
+    // Booking Submission
+    function submitBookingAction() {
+      const selectedSlot = document.querySelector('.slot-pill.selected')?.dataset.slot || '16:00';
+      const service = document.querySelector('.service-item.selected')?.dataset.title || 'Мужская стрижка';
+
+      showToast('💈 Запись подтверждена!', `Дата: Сегодня в ${selectedSlot} (${service}).`);
+
+      // Simulated Telegram Push to Barber
+      setTimeout(() => {
+        showTelegramPush(
+          '💈 Новая запись: Дев (@dev_customs)',
+          `Сегодня в ${selectedSlot} • ${service}`,
+          '✂️ Стрижка: Шегги (не филировать челку, ножницы по бокам)\n☕ Напиток: Американо без сахара (налить сразу!)\n💡 Крючок: «Дев, ну че, взял вертушку для винила или мотик?»'
+        );
+      }, 800);
+    }
+
+    function saveProfileNotification() {
+      showToast('✅ Анкета обновлена', 'Барбер увидит изменения прямо в шпаргалке перед стрижкой!');
+    }
+
+    function scrollToPostCut() {
+      document.getElementById('postCutCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Voice recording simulation & Web Speech API
+    let isRecording = false;
+    let recognition = null;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function toggleVoiceRecording() {
+      const btn = document.getElementById('btnMic');
+      const text = document.getElementById('micText');
+
+      if (!isRecording) {
+        if (SpeechRecognition) {
+          try {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'ru-RU';
+            recognition.continuous = true;
+            recognition.onresult = (e) => {
+              let str = '';
+              for (let i = 0; i < e.results.length; i++) {
+                str += e.results[i][0].transcript;
+              }
+              document.getElementById('voiceTranscriptInput').value = str;
+            };
+            recognition.start();
+          } catch(e) {}
+        }
+        isRecording = true;
+        btn.classList.add('recording');
+        text.textContent = 'Идет запись...';
+      } else {
+        if (recognition) {
+          try { recognition.stop(); } catch(e) {}
+        }
+        isRecording = false;
+        btn.classList.remove('recording');
+        text.textContent = 'Записать голос';
+      }
+    }
+
+    function loadPresetVoiceNote() {
+      document.getElementById('voiceTranscriptInput').value = 
+        'Постригли шегги, на макушке убрали 2 см ножницами, виски оставили мягкими и слегка закрывающими уши. Челку не трогали. Нанесли солевой спрей. Дев рассказывал, что взял эндуро мотик и планирует отпуск в Сочи в следующем месяце. Спросить в следующий раз, как мотик после покатушек.';
+      showToast('🎙️ Заметка загружена', 'Нажми «ИИ-разбор», чтобы разложить на технику и факты!');
+    }
+
+    function parseVoiceAI() {
+      const text = document.getElementById('voiceTranscriptInput').value;
+      if (!text) {
+        showToast('⚠️ Внимание', 'Сначала надиктуйте заметку или нажмите «Тестовая заметка»');
+        return;
+      }
+      
+      // Auto-parse into tech and conv
+      document.getElementById('postCutTech').value = 
+        'Шегги: на макушке убрали 2 см ножницами, виски мягкие за ушами, челку не филировать. Укладка: текстурирующий солевой спрей + матовая глина.';
+      document.getElementById('postCutConv').value = 
+        'Купил эндуро мотоцикл, планирует поездку в Сочи в следующем месяце. Запустил конвейер роликов.';
+      document.getElementById('postCutNext').value = 'Через 3–4 недели';
+
+      showToast('✨ ИИ всё разложил!', 'Технические параметры и личные темы разделены по полям.');
+    }
+
+    function saveVisitAction() {
+      showToast('🎉 Стрижка зафиксирована!', 'Досье Дева обновлено. Следующий визит пройдет безупречно!');
+      
+      // Add visit to history
+      const historyList = document.getElementById('historyList');
+      const newCard = document.createElement('div');
+      newCard.style.cssText = 'background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;';
+      newCard.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ Сегодня (только что)</span>
+          <span class="badge badge-emerald">⭐⭐⭐⭐⭐</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-primary); line-height: 1.4;">
+          <strong style="color: var(--gold);">Формула мастера:</strong> ${document.getElementById('postCutTech').value}
+        </div>
+        <div style="font-size: 11px; color: var(--text-dim);">
+          <strong>О чем говорили:</strong> ${document.getElementById('postCutConv').value}
+        </div>
+      `;
+      historyList.prepend(newCard);
+    }
+
+    // Telegram Toast notifications
+    function showToast(title, body) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'tg-toast-box';
+      toast.innerHTML = `
+        <div style="font-size: 20px;">💈</div>
+        <div style="flex: 1;">
+          <div class="tg-toast-title">${title}</div>
+          <div class="tg-toast-body">${body}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function showTelegramPush(title, body, cheat) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'tg-toast-box';
+      toast.style.borderColor = 'var(--gold)';
+      toast.innerHTML = `
+        <div style="font-size: 20px;">⚡</div>
+        <div style="flex: 1;">
+          <div class="tg-toast-title" style="color: var(--gold);">${title}</div>
+          <div class="tg-toast-body">${body}</div>
+          <div class="tg-toast-cheat">${cheat}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 7000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "blade-and-memory-barber-crm",
+  "version": "1.0.0",
+  "description": "Telegram Mini App CRM & Personal Client Dossier for Barbers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "barber",
+    "crm",
+    "telegram-mini-app",
+    "dossier",
+    "booking"
+  ],
+  "author": "Iriska & Dev",
+  "license": "MIT"
+}
