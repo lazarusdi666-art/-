@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>BLADE & MEMORY | Barber Dossier (9:16 TMA)</title>
+  <title>ТаройHair | Артур «Ножницы»</title>
   <style>
     /* =====================================================================
-       SKOLKOVO / TELEGRAM MINI APP LUXURY DESIGN SYSTEM (9:16 STRICT)
+       ТАРОЙ HAIR — BRUTAL & SKOLKOVO TELEGRAM MINI APP (9:16 STRICT)
        ===================================================================== */
     :root {
-      --bg-space: #07080b;
-      --bg-phone: #0e1017;
-      --bg-surface: #151822;
-      --bg-surface-elevated: #1b1f2c;
-      --bg-glass: rgba(21, 24, 34, 0.78);
-      --bg-glass-card: rgba(27, 31, 44, 0.65);
+      --bg-space: #06070a;
+      --bg-phone: #0c0e14;
+      --bg-surface: #141722;
+      --bg-surface-elevated: #1a1e2d;
+      --bg-glass-card: rgba(22, 26, 38, 0.75);
       
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-active: rgba(245, 158, 11, 0.4);
+      --border-active: rgba(245, 158, 11, 0.5);
       --border-glow: #f59e0b;
 
       --gold: #f59e0b;
       --gold-dark: #d97706;
-      --gold-light: #fbbf24;
-      --gold-glow: rgba(245, 158, 11, 0.28);
+      --gold-glow: rgba(245, 158, 11, 0.35);
 
       --emerald: #10b981;
       --emerald-glow: rgba(16, 185, 129, 0.25);
@@ -41,7 +39,7 @@
       --radius-lg: 24px;
       --radius-pill: 9999px;
 
-      --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', Roboto, sans-serif;
+      --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', Roboto, sans-serif;
     }
 
     * {
@@ -63,7 +61,7 @@
       padding: 0;
       margin: 0;
       background-image: 
-        radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.14) 0%, transparent 55%),
         radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
       overflow-x: hidden;
     }
@@ -78,7 +76,7 @@
       background-color: var(--bg-phone);
       border-radius: 40px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 25px 80px -10px rgba(0, 0, 0, 0.9), 0 0 40px var(--gold-glow);
+      box-shadow: 0 25px 80px -10px rgba(0, 0, 0, 0.9), 0 0 45px var(--gold-glow);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -98,7 +96,7 @@
 
     /* TELEGRAM APP HEADER */
     .tma-header {
-      background: rgba(14, 16, 23, 0.85);
+      background: rgba(12, 14, 20, 0.92);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
@@ -132,12 +130,13 @@
 
     .tma-title {
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--text-white);
-      letter-spacing: 0.3px;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       gap: 5px;
+      text-transform: uppercase;
     }
 
     .verified-badge {
@@ -146,10 +145,10 @@
     }
 
     .tma-subtitle {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--gold);
-      font-weight: 600;
-      letter-spacing: 0.2px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
     /* ROLE TOGGLE IN HEADER */
@@ -180,15 +179,15 @@
       box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
     }
 
-    /* SCROLLABLE VIEWPORT (9:16 CONTENT) */
+    /* SCROLLABLE VIEWPORT */
     .viewport {
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       scroll-behavior: smooth;
     }
 
@@ -200,7 +199,7 @@
       border-radius: 4px;
     }
 
-    /* LUXURY CARDS */
+    /* CARDS */
     .tma-card {
       background: var(--bg-glass-card);
       backdrop-filter: blur(16px);
@@ -221,7 +220,7 @@
     }
 
     .tma-card-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text-white);
       text-transform: uppercase;
@@ -262,7 +261,37 @@
       color: var(--text-secondary);
     }
 
-    /* HERO BANNER (MASTER OR CLIENT) */
+    /* LOCATION BANNER */
+    .location-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .location-text {
+      font-size: 11px;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .location-action {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* HERO PROFILE */
     .hero-profile {
       display: flex;
       align-items: center;
@@ -270,12 +299,12 @@
     }
 
     .hero-avatar {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: var(--radius-md);
       object-fit: cover;
       border: 2px solid var(--gold);
-      box-shadow: 0 0 16px var(--gold-glow);
+      box-shadow: 0 0 20px var(--gold-glow);
       flex-shrink: 0;
     }
 
@@ -287,7 +316,7 @@
 
     .hero-name {
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--text-white);
       line-height: 1.2;
     }
@@ -311,7 +340,7 @@
     }
 
     .field-label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -337,7 +366,7 @@
     }
 
     .tma-textarea {
-      min-height: 70px;
+      min-height: 65px;
       resize: vertical;
     }
 
@@ -420,7 +449,7 @@
       box-shadow: none !important;
     }
 
-    /* SERVICES CARDS */
+    /* SERVICES STACK */
     .services-stack {
       display: flex;
       flex-direction: column;
@@ -513,9 +542,10 @@
       font-weight: 900;
     }
 
-    .slot-pill:disabled {
-      opacity: 0.3;
+    .slot-pill.closed {
+      opacity: 0.25;
       text-decoration: line-through;
+      border-color: transparent;
       cursor: not-allowed;
     }
 
@@ -598,10 +628,10 @@
       100% { transform: scale(1); }
     }
 
-    /* BOTTOM TABBAR (TELEGRAM NAVIGATION) */
+    /* BOTTOM TABBAR */
     .tabbar {
       height: 64px;
-      background: rgba(14, 16, 23, 0.95);
+      background: rgba(12, 14, 20, 0.95);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border-subtle);
@@ -695,6 +725,87 @@
       white-space: pre-line;
     }
 
+    /* =====================================================================
+       MOTO SCREAMER OVERLAY (WILD VICTORY ANIMATION)
+       ===================================================================== */
+    .screamer-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #000;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .screamer-overlay.active {
+      display: flex;
+      animation: screamerGlitch 0.25s infinite alternate;
+    }
+
+    @keyframes screamerGlitch {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.02) rotate(-0.5deg); }
+      100% { transform: scale(1.01) rotate(0.5deg); }
+    }
+
+    .screamer-img {
+      width: 100%;
+      max-height: 62%;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 50px rgba(245, 158, 11, 0.8), 0 0 80px rgba(244, 63, 94, 0.5);
+      animation: screamerZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes screamerZoomIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .screamer-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 14px;
+      text-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+      line-height: 1.15;
+    }
+
+    .screamer-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .screamer-btn {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 900;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 0 25px var(--gold-glow);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -711,9 +822,9 @@
         <button class="tma-close-btn" onclick="showToast('Telegram', 'Закрытие мини-приложения')">✕</button>
         <div class="tma-title-wrap">
           <div class="tma-title">
-            BLADE & MEMORY <span class="verified-badge">✓</span>
+            ТаройHair <span class="verified-badge">✓</span>
           </div>
-          <div class="tma-subtitle">PERSONAL BARBER CRM</div>
+          <div class="tma-subtitle">АРТУР • НОЖНИЦЫ (ПАРТИЗАНСКИЙ 44 К10)</div>
         </div>
       </div>
 
@@ -723,13 +834,24 @@
           Клиент
         </button>
         <button id="btnRoleBarber" class="role-pill-btn" onclick="switchRole('barber')">
-          Мастер
+          Артур
         </button>
       </div>
     </header>
 
     <!-- FLOATING TOAST -->
     <div id="toastContainer"></div>
+
+    <!-- MOTO SCREAMER OVERLAY (POPUP ON BOOKING) -->
+    <div id="screamerOverlay" class="screamer-overlay">
+      <img src="assets/artur-moto.jpg" class="screamer-img" alt="Артур на мотике">
+      <div class="screamer-title">🏍️ ГАЗ В ПОЛ!</div>
+      <div class="screamer-subtitle">
+        Ты записан к Артуру в <strong>ТаройHair</strong>!<br>
+        <span style="color: var(--gold);">Владивосток, Партизанский 44 к10</span>
+      </div>
+      <button class="screamer-btn" onclick="dismissScreamer()">ПОГНАЛИ! 🤝</button>
+    </div>
 
     <!-- MAIN SCROLLABLE VIEWPORT (9:16) -->
     <main class="viewport" id="viewport">
@@ -739,97 +861,135 @@
       <!-- ============================================== -->
       <section id="pane-booking" class="tab-pane">
         
-        <!-- Master Card -->
+        <!-- Master Card with Coffee Photo -->
         <div class="tma-card">
           <div class="hero-profile">
-            <img class="hero-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="Master">
+            <img class="hero-avatar" src="assets/artur-coffee.jpg" alt="Артур Тарой">
             <div class="hero-info">
-              <div class="hero-name">Макс «Бритва»</div>
-              <div class="hero-handle">@max_razor • Top Barber</div>
-              <div class="hero-stats">⭐ 5.0 (420+ отзывов) • Соло-мастер</div>
+              <div class="hero-name">Артур «Тарой»</div>
+              <div class="hero-handle">@taroy_hair • Пространство «Ножницы»</div>
+              <div class="hero-stats">⭐ 5.0 • Владивосток • Индивидуальный слот</div>
             </div>
+          </div>
+
+          <!-- Location Badge with 1-tap Copy -->
+          <div class="location-box">
+            <div class="location-text">
+              📍 <strong>Партизанский просп., 44 к10</strong><br>
+              <span style="color: var(--text-dim); font-size: 10px;">Пространство «Ножницы»</span>
+            </div>
+            <button class="location-action" onclick="copyLocation()">Скопировать</button>
           </div>
         </div>
 
-        <!-- 1. Select Service -->
+        <!-- Real Services from Artur -->
         <div class="tma-card">
           <div class="tma-card-header">
             <div class="tma-card-title">✂️ 1. Выберите услугу</div>
-            <span class="badge badge-gold">Цены мастера</span>
+            <span class="badge badge-gold">Прайс ТаройHair</span>
           </div>
 
           <div class="services-stack" id="servicesStack">
-            <div class="service-item selected" data-id="1" data-price="2000" data-title="Мужская авторская стрижка">
+            <div class="service-item selected" data-id="1" data-price="4000" data-title="Стрижка мужская">
               <div class="service-left">
-                <div class="service-name">✂️ Мужская авторская стрижка</div>
-                <div class="service-desc">Мытье, подбор формы, ножницы, машинка, стайлинг</div>
+                <div class="service-name">✂️ Стрижка мужская</div>
+                <div class="service-desc">Мытье, геометрия стрижки, текстурирование, укладка</div>
               </div>
               <div class="service-right">
-                <div class="service-price">2 000 ₽</div>
-                <div class="service-time">50 мин</div>
+                <div class="service-price">4 000 ₽</div>
+                <div class="service-time">60 мин</div>
               </div>
             </div>
 
-            <div class="service-item" data-id="2" data-price="2800" data-title="Стрижка + Борода">
+            <div class="service-item" data-id="2" data-price="2500" data-title="Стрижка бороды">
               <div class="service-left">
-                <div class="service-name">✂️🧔 Стрижка + Борода</div>
-                <div class="service-desc">Комплекс: стрижка, распаривание, контур лезвием</div>
+                <div class="service-name">🧔 Стрижка бороды</div>
+                <div class="service-desc">Форма, контуринг, распаривание, масло и бальзам</div>
               </div>
               <div class="service-right">
-                <div class="service-price">2 800 ₽</div>
-                <div class="service-time">80 мин</div>
-              </div>
-            </div>
-
-            <div class="service-item" data-id="3" data-price="1400" data-title="Моделирование бороды">
-              <div class="service-left">
-                <div class="service-name">🧔 Борода & Усы</div>
-                <div class="service-desc">Архитектура бороды, шейвер, масло и бальзам</div>
-              </div>
-              <div class="service-right">
-                <div class="service-price">1 400 ₽</div>
+                <div class="service-price">2 500 ₽</div>
                 <div class="service-time">40 мин</div>
+              </div>
+            </div>
+
+            <div class="service-item" data-id="3" data-price="5000" data-title="Комплекс стрижка + борода">
+              <div class="service-left">
+                <div class="service-name">✂️🧔 Комплекс «Стрижка + Борода»</div>
+                <div class="service-desc">Полный авторский цикл ухода за волосами и бородой</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">5 000 ₽</div>
+                <div class="service-time">90 мин</div>
+              </div>
+            </div>
+
+            <div class="service-item" data-id="4" data-price="3000" data-title="Бритье головы">
+              <div class="service-left">
+                <div class="service-name">🪒 Бритье головы</div>
+                <div class="service-desc">Распаривание, лезвие/шейвер, уход за кожей головы</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">3 000 ₽</div>
+                <div class="service-time">45 мин</div>
+              </div>
+            </div>
+
+            <div class="service-item" data-id="5" data-price="3000" data-title="Бритье лица">
+              <div class="service-left">
+                <div class="service-name">🪒 Бритье лица</div>
+                <div class="service-desc">Классическое бритье горячим полотенцем</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">3 000 ₽</div>
+                <div class="service-time">45 мин</div>
+              </div>
+            </div>
+
+            <div class="service-item" data-id="6" data-price="5000" data-title="Женская стрижка">
+              <div class="service-left">
+                <div class="service-name">💇‍♀️ Женская стрижка</div>
+                <div class="service-desc">Мытье, текстура, авторская форма, стайлинг</div>
+              </div>
+              <div class="service-right">
+                <div class="service-price">5 000 ₽</div>
+                <div class="service-time">75 мин</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. Select Date & Slots -->
+        <!-- 2. Select Date & Slots (Synced with Artur's open windows) -->
         <div class="tma-card">
           <div class="tma-card-header">
-            <div class="tma-card-title">📅 2. Дата и время</div>
-            <span class="badge badge-emerald">Сегодня / Завтра</span>
+            <div class="tma-card-title">📅 2. Окна для записи</div>
+            <span class="badge badge-emerald" id="slotsStatusBadge">Открытые окна</span>
           </div>
 
           <!-- Date Chips -->
           <div class="chips-row" id="dateChips">
-            <span class="chip-item active" data-date="2026-11-21">Сегодня</span>
-            <span class="chip-item" data-date="2026-11-22">Завтра</span>
-            <span class="chip-item" data-date="2026-11-23">Послезавтра</span>
+            <span class="chip-item active" data-date="today">Сегодня</span>
+            <span class="chip-item" data-date="tomorrow">Завтра</span>
+            <span class="chip-item" data-date="dayafter">Послезавтра</span>
           </div>
 
-          <!-- Time Slots -->
+          <!-- Dynamic Slots Grid -->
           <div class="field-group" style="margin-top: 6px;">
-            <label class="field-label">Свободные слоты</label>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label class="field-label">Свободное время у Артура</label>
+              <span style="font-size: 10px; color: var(--gold); font-weight: 700;">Плавающий график</span>
+            </div>
             <div class="slots-grid" id="slotsGrid">
-              <button class="slot-pill" data-slot="10:00">10:00</button>
-              <button class="slot-pill" data-slot="11:30">11:30</button>
-              <button class="slot-pill" data-slot="13:00">13:00</button>
-              <button class="slot-pill" data-slot="14:30">14:30</button>
-              <button class="slot-pill selected" data-slot="16:00">16:00</button>
-              <button class="slot-pill" data-slot="17:30">17:30</button>
-              <button class="slot-pill" data-slot="19:00">19:00</button>
-              <button class="slot-pill" data-slot="20:30">20:30</button>
+              <!-- Rendered dynamically from master schedule -->
             </div>
           </div>
 
           <div class="field-group">
             <label class="field-label">Пожелание к визиту</label>
-            <input type="text" id="bookingNoteInput" class="tma-input" placeholder="Например: обновить шегги, убрать объем">
+            <input type="text" id="bookingNoteInput" class="tma-input" placeholder="Например: обновить шегги, убрать длину по бокам">
           </div>
 
           <button id="btnConfirmBooking" class="tma-btn tma-btn-gold" onclick="submitBookingAction()">
-            ⚡ Записаться на 16:00 (2 000 ₽)
+            ⚡ Записаться на 14:00 (4 000 ₽)
           </button>
         </div>
       </section>
@@ -846,7 +1006,7 @@
             <div class="hero-info">
               <div class="hero-name" id="clientName">Дев</div>
               <div class="hero-handle" id="clientHandle">@dev_customs</div>
-              <div class="hero-stats">VIP Постоянник • 4 визита в базе</div>
+              <div class="hero-stats">Постоянник ТаройHair • Стрижка: Шегги</div>
             </div>
           </div>
         </div>
@@ -855,7 +1015,7 @@
         <div class="tma-card">
           <div class="tma-card-header">
             <div class="tma-card-title">💇 Моя прическа & Длина</div>
-            <span class="badge badge-gold">Видит мастер</span>
+            <span class="badge badge-gold">Видит Артур</span>
           </div>
 
           <div class="field-group">
@@ -895,7 +1055,7 @@
         <div class="tma-card">
           <div class="tma-card-header">
             <div class="tma-card-title">☕ Напиток & Вайб общения</div>
-            <span class="badge badge-emerald">Персональный кайф</span>
+            <span class="badge badge-emerald">В кресле у Артура</span>
           </div>
 
           <div class="field-group">
@@ -938,10 +1098,45 @@
       </section>
 
       <!-- ============================================== -->
-      <!-- TAB 3: ⚡ ШПАРГАЛКА МАСТЕРА (BARBER VIEW) -->
+      <!-- TAB 3: ⚡ КАБИНЕТ АРТУРА (BARBER VIEW & SLOTS) -->
       <!-- ============================================== -->
       <section id="pane-barber" class="tab-pane hidden">
-        
+
+        <!-- DYNAMIC SCHEDULE & SLOTS MANAGER -->
+        <div class="tma-card" style="border-color: var(--gold);">
+          <div class="tma-card-header">
+            <div class="tma-card-title">📅 Окна и график Артура</div>
+            <span class="badge badge-gold">Быстрый ввод</span>
+          </div>
+
+          <div style="font-size: 11px; color: var(--text-dim); line-height: 1.35;">
+            Артур, напиши сюда свои свободные окна текстом прямо как в Telegram — приложение само расставит слоты:
+          </div>
+
+          <!-- Quick Text Input for Schedule -->
+          <div class="field-group">
+            <label class="field-label">Окна на выбранный день</label>
+            <input type="text" id="quickScheduleInput" class="tma-input" value="12:00, 13:30, 15:00, 17:00, 18:30" placeholder="Например: 12:00, 14:00, 16:30, 18:00 или 'с 11 до 20'">
+          </div>
+
+          <div class="chips-row" style="margin-top: 2px;">
+            <button class="tma-btn tma-btn-gold" style="font-size: 11px; padding: 8px 12px;" onclick="applyQuickSchedule()">
+              ⚡ Обновить окна на сегодня
+            </button>
+            <button class="tma-btn tma-btn-subtle" style="font-size: 11px; padding: 8px 12px;" onclick="setDayOff()">
+              🚫 Сделать выходным
+            </button>
+          </div>
+
+          <!-- Interactive Slot Chips to Toggle On/Off -->
+          <div class="field-group" style="margin-top: 6px;">
+            <label class="field-label">Или переключай окна кликом (зеленый = открыто):</label>
+            <div class="slots-grid" id="masterSlotsEditor">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
         <!-- SPOTLIGHT CHEAT SHEET -->
         <div class="cheat-spotlight">
           <div style="display: flex; align-items: center; justify-content: space-between;">
@@ -949,7 +1144,7 @@
               <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" style="width: 48px; height: 48px; border-radius: var(--radius-sm); border: 2px solid var(--gold); object-fit: cover;">
               <div>
                 <div style="font-size: 15px; font-weight: 800; color: #fff;">Дев (@dev_customs)</div>
-                <div style="font-size: 11px; color: var(--gold); font-weight: 700;">СЕЙЧАС В КРЕСЛЕ • 15:30</div>
+                <div style="font-size: 11px; color: var(--gold); font-weight: 700;">СЕЙЧАС В КРЕСЛЕ • 14:00</div>
               </div>
             </div>
             <span class="badge badge-gold">ШПАРГАЛКА</span>
@@ -993,7 +1188,7 @@
           <!-- Voice-to-CRM Box -->
           <div class="voice-box">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 11px; font-weight: 800; color: var(--gold);">ГОЛОСОВАЯ ЗАМЕТКА БАРБЕРА</span>
+              <span style="font-size: 11px; font-weight: 800; color: var(--gold);">ГОЛОСОВАЯ ЗАМЕТКА АРТУРА</span>
               <button class="btn-mic" id="btnMic" onclick="toggleVoiceRecording()">
                 🎙️ <span id="micText">Записать голос</span>
               </button>
@@ -1044,7 +1239,7 @@
         <!-- Today's Queue -->
         <div class="tma-card">
           <div class="tma-card-header">
-            <div class="tma-card-title">💈 Записи на сегодня</div>
+            <div class="tma-card-title">💈 Записи к Артуру на сегодня</div>
             <span class="badge badge-dim">3 клиента</span>
           </div>
 
@@ -1052,7 +1247,7 @@
             <div class="service-item selected">
               <div class="service-left">
                 <div class="service-name">Дев (@dev_customs)</div>
-                <div class="service-desc">Шегги • Американо • 15:30</div>
+                <div class="service-desc">Шегги • Американо • 14:00 (4 000 ₽)</div>
               </div>
               <span class="badge badge-gold">В КРЕСЛЕ</span>
             </div>
@@ -1060,15 +1255,15 @@
             <div class="service-item">
               <div class="service-left">
                 <div class="service-name">Артем Воронов (@artem_voron)</div>
-                <div class="service-desc">Low Fade + Кроп • Вода с газом • 17:00</div>
+                <div class="service-desc">Комплекс стрижка+борода • 16:30 (5 000 ₽)</div>
               </div>
               <span class="badge badge-emerald">ОЖИДАЕТСЯ</span>
             </div>
 
             <div class="service-item">
               <div class="service-left">
-                <div class="service-name">Марк Левин (@mark_lev)</div>
-                <div class="service-desc">Side Part Классика • Виски • 18:30</div>
+                <div class="service-name">Ксения (@ksenia_vl)</div>
+                <div class="service-desc">Женская стрижка • Капучино • 18:30 (5 000 ₽)</div>
               </div>
               <span class="badge badge-emerald">ОЖИДАЕТСЯ</span>
             </div>
@@ -1092,11 +1287,11 @@
             <!-- Visit 1 -->
             <div style="background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ 28 октября 2026</span>
+                <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ 28 октября 2026 • 4 000 ₽</span>
                 <span class="badge badge-emerald">⭐⭐⭐⭐⭐</span>
               </div>
               <div style="font-size: 12px; color: var(--text-primary); line-height: 1.4;">
-                <strong style="color: var(--gold);">Формула мастера:</strong> Шегги: убрали 2 см с макушки для легкости, сохранили удлиненные виски за ушами. Текстура рваная, челку не филировали.
+                <strong style="color: var(--gold);">Формула Артура:</strong> Шегги: убрали 2 см с макушки для легкости, сохранили удлиненные виски за ушами. Текстура рваная, челку не филировали.
               </div>
               <div style="font-size: 11px; color: var(--text-dim);">
                 <strong>О чем говорили:</strong> Автоматизация фабрики видео, выбор эндуро мотоцикла, покупка проигрывателя винила.
@@ -1106,11 +1301,11 @@
             <!-- Visit 2 -->
             <div style="background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ 30 сентября 2026</span>
+                <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ 30 сентября 2026 • 4 000 ₽</span>
                 <span class="badge badge-emerald">⭐⭐⭐⭐⭐</span>
               </div>
               <div style="font-size: 12px; color: var(--text-primary); line-height: 1.4;">
-                <strong style="color: var(--gold);">Формула мастера:</strong> Переход с длинных волос на шегги. Задали общую форму, виски мягкие ножницами, бритвой почистили только шею.
+                <strong style="color: var(--gold);">Формула Артура:</strong> Переход с длинных волос на шегги. Задали общую форму, виски мягкие ножницами, бритвой подчистили только шею.
               </div>
               <div style="font-size: 11px; color: var(--text-dim);">
                 <strong>О чем говорили:</strong> Первый визит Дева. Разговорились про татуировки, музыку и японские автомобили.
@@ -1123,7 +1318,7 @@
 
     </main>
 
-    <!-- BOTTOM TABBAR (STRICT 9:16 TELEGRAM NAVIGATION) -->
+    <!-- BOTTOM TABBAR -->
     <nav class="tabbar">
       <button class="tab-item active" data-pane="pane-booking" onclick="switchPane('pane-booking', this)">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1137,7 +1332,7 @@
 
       <button class="tab-item" data-pane="pane-barber" onclick="switchPane('pane-barber', this)">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>Шпаргалка</span>
+        <span>Артур</span>
       </button>
 
       <button class="tab-item" data-pane="pane-history" onclick="switchPane('pane-history', this)">
@@ -1150,6 +1345,150 @@
 
   <!-- SCRIPT LOGIC (INLINE & RESILIENT) -->
   <script>
+    // State of Artur's open windows (saved to localStorage so changes persist!)
+    const DEFAULT_OPEN_SLOTS = ['12:00', '13:30', '15:00', '17:00', '18:30'];
+    const ALL_POSSIBLE_SLOTS = ['11:00', '12:00', '13:00', '13:30', '14:30', '15:00', '16:00', '17:00', '18:00', '18:30', '19:30', '20:30'];
+
+    let masterOpenSlots = JSON.parse(localStorage.getItem('artur_slots') || JSON.stringify(DEFAULT_OPEN_SLOTS));
+
+    // Render Slots in both Client View and Master Editor
+    function renderAllSlots() {
+      const clientGrid = document.getElementById('slotsGrid');
+      const masterEditor = document.getElementById('masterSlotsEditor');
+
+      // Client view: only show slots that are opened by Artur
+      clientGrid.innerHTML = '';
+      if (masterOpenSlots.length === 0) {
+        clientGrid.innerHTML = '<div style="grid-column: 1/-1; font-size: 11px; color: var(--rose); text-align: center; padding: 10px;">На этот день у Артура нет свободных окон</div>';
+        document.getElementById('btnConfirmBooking').disabled = true;
+        document.getElementById('btnConfirmBooking').textContent = '🚫 Нет свободных окон';
+      } else {
+        document.getElementById('btnConfirmBooking').disabled = false;
+        masterOpenSlots.forEach((slot, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `slot-pill ${idx === 0 ? 'selected' : ''}`;
+          btn.dataset.slot = slot;
+          btn.textContent = slot;
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#slotsGrid .slot-pill').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            updateBookingButton();
+          });
+          clientGrid.appendChild(btn);
+        });
+        updateBookingButton();
+      }
+
+      // Master editor view: shows all potential slots so Artur can toggle
+      masterEditor.innerHTML = '';
+      ALL_POSSIBLE_SLOTS.forEach(slot => {
+        const isOpen = masterOpenSlots.includes(slot);
+        const btn = document.createElement('button');
+        btn.className = `slot-pill ${isOpen ? 'selected' : 'closed'}`;
+        btn.textContent = slot;
+        btn.title = isOpen ? 'Окно открыто (кликни, чтобы закрыть)' : 'Окно закрыто (кликни, чтобы открыть)';
+        btn.addEventListener('click', () => {
+          if (masterOpenSlots.includes(slot)) {
+            masterOpenSlots = masterOpenSlots.filter(s => s !== slot);
+          } else {
+            masterOpenSlots.push(slot);
+            masterOpenSlots.sort();
+          }
+          localStorage.setItem('artur_slots', JSON.stringify(masterOpenSlots));
+          document.getElementById('quickScheduleInput').value = masterOpenSlots.join(', ');
+          renderAllSlots();
+          showToast('⚡ График обновлен', `Окно ${slot} ${masterOpenSlots.includes(slot) ? 'открыто' : 'закрыто'}`);
+        });
+        masterEditor.appendChild(btn);
+      });
+    }
+
+    function applyQuickSchedule() {
+      const text = document.getElementById('quickScheduleInput').value;
+      if (!text.trim()) {
+        setDayOff();
+        return;
+      }
+      const matches = text.match(/\b([01]?[0-9]|2[0-3]):[0-5][0-9]\b/g);
+      if (matches && matches.length > 0) {
+        masterOpenSlots = Array.from(new Set(matches)).sort();
+      } else {
+        masterOpenSlots = ['12:00', '14:00', '16:00', '18:00'];
+      }
+      localStorage.setItem('artur_slots', JSON.stringify(masterOpenSlots));
+      renderAllSlots();
+      showToast('✅ Окна применены', `Артур открыл ${masterOpenSlots.length} окон: ${masterOpenSlots.join(', ')}`);
+    }
+
+    function setDayOff() {
+      masterOpenSlots = [];
+      localStorage.setItem('artur_slots', JSON.stringify(masterOpenSlots));
+      document.getElementById('quickScheduleInput').value = '';
+      renderAllSlots();
+      showToast('🚫 Выходной', 'Все окна закрыты на этот день.');
+    }
+
+    function updateBookingButton() {
+      const activeSlot = document.querySelector('#slotsGrid .slot-pill.selected')?.dataset.slot || '14:00';
+      const activeService = document.querySelector('.service-item.selected');
+      const price = activeService ? activeService.dataset.price : '4000';
+      document.getElementById('btnConfirmBooking').textContent = `⚡ Записаться на ${activeSlot} (${Number(price).toLocaleString('ru-RU')} ₽)`;
+    }
+
+    function copyLocation() {
+      const text = "Владивосток, Партизанский проспект 44 к10, «Ножницы»";
+      navigator.clipboard?.writeText(text);
+      showToast('📍 Адрес скопирован', 'Партизанский 44 к10 («Ножницы»)');
+    }
+
+    // Audio synthesizer for motorcycle rev sound (Web Audio API)
+    function playMotoSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        
+        // Rev sound synthesis
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(80, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.3);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.6);
+        osc.frequency.exponentialRampToValueAtTime(450, now + 1.1);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 1.8);
+        
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 1.9);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start(now);
+        osc.stop(now + 2.0);
+      } catch (e) {
+        console.warn('Audio not supported or blocked:', e);
+      }
+    }
+
+    // Screamer logic
+    function triggerMotoScreamer() {
+      playMotoSound();
+      if (navigator.vibrate) {
+        navigator.vibrate([100, 50, 200, 50, 400]);
+      }
+      const screamer = document.getElementById('screamerOverlay');
+      screamer.classList.add('active');
+    }
+
+    function dismissScreamer() {
+      const screamer = document.getElementById('screamerOverlay');
+      screamer.classList.remove('active');
+      showToast('💈 Запись зафиксирована!', 'Артур уже видит тебя в своей очереди!');
+    }
+
     // Tab switching
     function switchPane(paneId, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
@@ -1170,13 +1509,13 @@
         btnBarber.classList.remove('active');
         const bookingTab = document.querySelector('[data-pane="pane-booking"]');
         switchPane('pane-booking', bookingTab);
-        showToast('🧔 Клиент', 'Режим клиента: анкета, выбор стрижки и онлайн-запись.');
+        showToast('🧔 Клиент', 'Режим клиента: прайс ТаройHair, окна и запись.');
       } else {
         btnBarber.classList.add('active');
         btnClient.classList.remove('active');
         const barberTab = document.querySelector('[data-pane="pane-barber"]');
         switchPane('pane-barber', barberTab);
-        showToast('💈 Барбер', 'Режим мастера: открыта шпаргалка перед креслом и голосовая фиксация!');
+        showToast('💈 Артур', 'Кабинет Тароя: управление окнами, шпаргалка перед креслом и диктофон!');
       }
     }
 
@@ -1200,46 +1539,35 @@
       });
     });
 
-    // Slot selection
-    document.querySelectorAll('.slot-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.slot-pill').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        const time = btn.dataset.slot;
-        document.getElementById('btnConfirmBooking').textContent = `⚡ Записаться на ${time} (2 000 ₽)`;
-      });
-    });
-
     // Service selection
     document.querySelectorAll('.service-item').forEach(item => {
       item.addEventListener('click', () => {
         document.querySelectorAll('.service-item').forEach(s => s.classList.remove('selected'));
         item.classList.add('selected');
-        const price = item.dataset.price;
-        const selectedSlot = document.querySelector('.slot-pill.selected')?.dataset.slot || '16:00';
-        document.getElementById('btnConfirmBooking').textContent = `⚡ Записаться на ${selectedSlot} (${Number(price).toLocaleString('ru-RU')} ₽)`;
+        updateBookingButton();
       });
     });
 
-    // Booking Submission
+    // Booking Submission (triggers the Moto Screamer!)
     function submitBookingAction() {
-      const selectedSlot = document.querySelector('.slot-pill.selected')?.dataset.slot || '16:00';
-      const service = document.querySelector('.service-item.selected')?.dataset.title || 'Мужская стрижка';
+      const selectedSlot = document.querySelector('#slotsGrid .slot-pill.selected')?.dataset.slot || '14:00';
+      const service = document.querySelector('.service-item.selected')?.dataset.title || 'Стрижка мужская';
 
-      showToast('💈 Запись подтверждена!', `Дата: Сегодня в ${selectedSlot} (${service}).`);
+      // 1. Fire the Screamer!
+      triggerMotoScreamer();
 
-      // Simulated Telegram Push to Barber
+      // 2. Simulated Telegram Push to Artur
       setTimeout(() => {
         showTelegramPush(
-          '💈 Новая запись: Дев (@dev_customs)',
-          `Сегодня в ${selectedSlot} • ${service}`,
-          '✂️ Стрижка: Шегги (не филировать челку, ножницы по бокам)\n☕ Напиток: Американо без сахара (налить сразу!)\n💡 Крючок: «Дев, ну че, взял вертушку для винила или мотик?»'
+          '💈 Новая запись в ТаройHair: Дев (@dev_customs)',
+          `Сегодня в ${selectedSlot} • ${service} (4 000 ₽)`,
+          '✂️ Стрижка: Шегги (не филировать челку, ножницы по бокам)\n☕ Напиток: Американо без сахара\n📍 Место: Партизанский 44 к10 («Ножницы»)\n💡 Крючок: «Дев, здорова! Ну как эндуро мотик, выкатывался?»'
         );
-      }, 800);
+      }, 1000);
     }
 
     function saveProfileNotification() {
-      showToast('✅ Анкета обновлена', 'Барбер увидит изменения прямо в шпаргалке перед стрижкой!');
+      showToast('✅ Анкета сохранена', 'Артур увидит пожелания в своей шпаргалке перед стрижкой!');
     }
 
     function scrollToPostCut() {
@@ -1286,7 +1614,7 @@
 
     function loadPresetVoiceNote() {
       document.getElementById('voiceTranscriptInput').value = 
-        'Постригли шегги, на макушке убрали 2 см ножницами, виски оставили мягкими и слегка закрывающими уши. Челку не трогали. Нанесли солевой спрей. Дев рассказывал, что взял эндуро мотик и планирует отпуск в Сочи в следующем месяце. Спросить в следующий раз, как мотик после покатушек.';
+        'Постригли шегги, на макушке убрали 2 см ножницами, виски оставили мягкими и слегка закрывающими уши. Челку не трогали. Нанесли солевой спрей. Дев рассказывал, что взял эндуро мотик и планирует отпуск в Сочи в следующем месяце. Спросить в следующий раз, как покатался на мотике.';
       showToast('🎙️ Заметка загружена', 'Нажми «ИИ-разбор», чтобы разложить на технику и факты!');
     }
 
@@ -1297,7 +1625,6 @@
         return;
       }
       
-      // Auto-parse into tech and conv
       document.getElementById('postCutTech').value = 
         'Шегги: на макушке убрали 2 см ножницами, виски мягкие за ушами, челку не филировать. Укладка: текстурирующий солевой спрей + матовая глина.';
       document.getElementById('postCutConv').value = 
@@ -1310,17 +1637,16 @@
     function saveVisitAction() {
       showToast('🎉 Стрижка зафиксирована!', 'Досье Дева обновлено. Следующий визит пройдет безупречно!');
       
-      // Add visit to history
       const historyList = document.getElementById('historyList');
       const newCard = document.createElement('div');
       newCard.style.cssText = 'background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;';
       newCard.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ Сегодня (только что)</span>
+          <span style="font-size: 13px; font-weight: 800; color: #fff;">🗓️ Сегодня (только что) • 4 000 ₽</span>
           <span class="badge badge-emerald">⭐⭐⭐⭐⭐</span>
         </div>
         <div style="font-size: 12px; color: var(--text-primary); line-height: 1.4;">
-          <strong style="color: var(--gold);">Формула мастера:</strong> ${document.getElementById('postCutTech').value}
+          <strong style="color: var(--gold);">Формула Артура:</strong> ${document.getElementById('postCutTech').value}
         </div>
         <div style="font-size: 11px; color: var(--text-dim);">
           <strong>О чем говорили:</strong> ${document.getElementById('postCutConv').value}
@@ -1371,6 +1697,11 @@
         setTimeout(() => toast.remove(), 300);
       }, 7000);
     }
+
+    // Init on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllSlots();
+    });
   </script>
 </body>
 </html>
