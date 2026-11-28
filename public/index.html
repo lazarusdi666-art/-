@@ -1110,18 +1110,24 @@
           </div>
 
           <div style="font-size: 11px; color: var(--text-dim); line-height: 1.35;">
-            Артур, напиши сюда свои свободные окна текстом прямо как в Telegram — приложение само расставит слоты:
+            Артур, выбери день и напиши свободные окна текстом — клиенты увидят только открытые слоты:
+          </div>
+
+          <div class="chips-row" id="masterDateChips">
+            <span class="chip-item active" data-date="today">Сегодня</span>
+            <span class="chip-item" data-date="tomorrow">Завтра</span>
+            <span class="chip-item" data-date="dayafter">Послезавтра</span>
           </div>
 
           <!-- Quick Text Input for Schedule -->
           <div class="field-group">
             <label class="field-label">Окна на выбранный день</label>
-            <input type="text" id="quickScheduleInput" class="tma-input" value="12:00, 13:30, 15:00, 17:00, 18:30" placeholder="Например: 12:00, 14:00, 16:30, 18:00 или 'с 11 до 20'">
+            <input type="text" id="quickScheduleInput" class="tma-input" value="12:00, 13:30, 15:00, 17:00, 18:30" placeholder="Например: 12:00, 14:00, 16:30, 18:00">
           </div>
 
           <div class="chips-row" style="margin-top: 2px;">
             <button class="tma-btn tma-btn-gold" style="font-size: 11px; padding: 8px 12px;" onclick="applyQuickSchedule()">
-              ⚡ Обновить окна на сегодня
+              ⚡ Обновить окна
             </button>
             <button class="tma-btn tma-btn-subtle" style="font-size: 11px; padding: 8px 12px;" onclick="setDayOff()">
               🚫 Сделать выходным
@@ -1152,7 +1158,12 @@
 
           <div class="cheat-row">
             <div class="cheat-tag">☕ Напиток при встрече</div>
-            <div class="cheat-text" style="color: #fef08a; font-weight: 700;">☕ Американо без сахара (налить перед посадкой!)</div>
+            <div class="cheat-text" id="cheatBeverageText" style="color: #fef08a; font-weight: 700;">☕ Американо без сахара (налить перед посадкой!)</div>
+          </div>
+
+          <div class="cheat-row">
+            <div class="cheat-tag">💇 Пожелания клиента (из анкеты)</div>
+            <div class="cheat-text" id="cheatClientHairText">Шегги (удлиненная рваная) • Под настроение</div>
           </div>
 
           <div class="cheat-row">
@@ -1239,34 +1250,12 @@
         <!-- Today's Queue -->
         <div class="tma-card">
           <div class="tma-card-header">
-            <div class="tma-card-title">💈 Записи к Артуру на сегодня</div>
-            <span class="badge badge-dim">3 клиента</span>
+            <div class="tma-card-title">💈 Записи к Артуру (<span id="arturQueueDateLabel">Сегодня</span>)</div>
+            <span class="badge badge-dim" id="arturQueueCount">3 клиента</span>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <div class="service-item selected">
-              <div class="service-left">
-                <div class="service-name">Дев (@dev_customs)</div>
-                <div class="service-desc">Шегги • Американо • 14:00 (4 000 ₽)</div>
-              </div>
-              <span class="badge badge-gold">В КРЕСЛЕ</span>
-            </div>
-
-            <div class="service-item">
-              <div class="service-left">
-                <div class="service-name">Артем Воронов (@artem_voron)</div>
-                <div class="service-desc">Комплекс стрижка+борода • 16:30 (5 000 ₽)</div>
-              </div>
-              <span class="badge badge-emerald">ОЖИДАЕТСЯ</span>
-            </div>
-
-            <div class="service-item">
-              <div class="service-left">
-                <div class="service-name">Ксения (@ksenia_vl)</div>
-                <div class="service-desc">Женская стрижка • Капучино • 18:30 (5 000 ₽)</div>
-              </div>
-              <span class="badge badge-emerald">ОЖИДАЕТСЯ</span>
-            </div>
+          <div id="arturQueueList" style="display: flex; flex-direction: column; gap: 8px;">
+            <!-- Rendered dynamically -->
           </div>
         </div>
 
@@ -1276,6 +1265,16 @@
       <!-- TAB 4: 📜 ИСТОРИЯ ВИЗИТОВ (TIMELINE) -->
       <!-- ============================================== -->
       <section id="pane-history" class="tab-pane hidden">
+        <div class="tma-card" id="upcomingBookingsCard" style="border-color: var(--emerald);">
+          <div class="tma-card-header">
+            <div class="tma-card-title">⚡ Мои предстоящие записи</div>
+            <span class="badge badge-emerald" id="upcomingCountBadge">0</span>
+          </div>
+          <div id="upcomingBookingsList" style="display: flex; flex-direction: column; gap: 8px;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
         <div class="tma-card">
           <div class="tma-card-header">
             <div class="tma-card-title">📜 История стрижек & Формулы</div>
@@ -1345,59 +1344,161 @@
 
   <!-- SCRIPT LOGIC (INLINE & RESILIENT) -->
   <script>
-    // State of Artur's open windows (saved to localStorage so changes persist!)
-    const DEFAULT_OPEN_SLOTS = ['12:00', '13:30', '15:00', '17:00', '18:30'];
+    const DATE_LABELS = {
+      today: 'Сегодня',
+      tomorrow: 'Завтра',
+      dayafter: 'Послезавтра'
+    };
+
     const ALL_POSSIBLE_SLOTS = ['11:00', '12:00', '13:00', '13:30', '14:30', '15:00', '16:00', '17:00', '18:00', '18:30', '19:30', '20:30'];
 
-    let masterOpenSlots = JSON.parse(localStorage.getItem('artur_slots') || JSON.stringify(DEFAULT_OPEN_SLOTS));
+    const DEFAULT_SCHEDULE = {
+      today: ['12:00', '13:30', '15:00', '17:00', '18:30'],
+      tomorrow: ['11:00', '13:00', '15:00', '17:00', '19:30'],
+      dayafter: ['12:00', '14:30', '16:00', '18:00']
+    };
 
-    // Render Slots in both Client View and Master Editor
+    const DEFAULT_BOOKINGS = [
+      {
+        id: 101,
+        dateKey: 'today',
+        time: '17:00',
+        clientName: 'Артем Воронов',
+        clientHandle: '@artem_voron',
+        serviceTitle: 'Комплекс стрижка + борода',
+        price: 5000,
+        hairStyle: 'Low Fade + Кроп',
+        beverage: '💧 Вода с газом',
+        note: 'Освежить фейд',
+        status: 'ОЖИДАЕТСЯ'
+      },
+      {
+        id: 102,
+        dateKey: 'today',
+        time: '18:30',
+        clientName: 'Ксения',
+        clientHandle: '@ksenia_vl',
+        serviceTitle: 'Женская стрижка',
+        price: 5000,
+        hairStyle: 'Каре с текстурой',
+        beverage: '🥛 Капучино',
+        note: '',
+        status: 'ОЖИДАЕТСЯ'
+      }
+    ];
+
+    const DEFAULT_PROFILE = {
+      name: 'Дев',
+      handle: '@dev_customs',
+      hairStyle: 'Шегги (удлиненная рваная)',
+      hairLength: 'Средняя (до мочек ушей)',
+      hairStructure: 'Прямые, густые',
+      beverage: '☕ Горячий американо без сахара',
+      vibe: 'Под настроение (проекты, железо, жизнь)',
+      interests: ['IT / Код', 'Мотоциклы', 'Винил / Музыка', 'Качалка', 'Нейросети']
+    };
+
+    // Persistent State (v2 keys so old broken cache is bypassed)
+    let scheduleByDate = JSON.parse(localStorage.getItem('taroy_schedule_v2') || JSON.stringify(DEFAULT_SCHEDULE));
+    let bookings = JSON.parse(localStorage.getItem('taroy_bookings_v2') || JSON.stringify(DEFAULT_BOOKINGS));
+    let clientProfile = JSON.parse(localStorage.getItem('taroy_profile_v2') || JSON.stringify(DEFAULT_PROFILE));
+
+    let activeClientDate = 'today';
+    let activeMasterDate = 'today';
+    let selectedSlot = null;
+
+    function saveState() {
+      localStorage.setItem('taroy_schedule_v2', JSON.stringify(scheduleByDate));
+      localStorage.setItem('taroy_bookings_v2', JSON.stringify(bookings));
+      localStorage.setItem('taroy_profile_v2', JSON.stringify(clientProfile));
+    }
+
+    function getBookedTimesForDate(dateKey) {
+      return bookings
+        .filter(b => b.dateKey === dateKey && b.status !== 'ОТМЕНЕНА')
+        .map(b => b.time);
+    }
+
+    // Render Slots for Client & Master
     function renderAllSlots() {
+      // 1. Client slots for activeClientDate
       const clientGrid = document.getElementById('slotsGrid');
-      const masterEditor = document.getElementById('masterSlotsEditor');
+      const openSlots = scheduleByDate[activeClientDate] || [];
+      const bookedTimes = getBookedTimesForDate(activeClientDate);
+      const freeSlots = openSlots.filter(s => !bookedTimes.includes(s));
 
-      // Client view: only show slots that are opened by Artur
       clientGrid.innerHTML = '';
-      if (masterOpenSlots.length === 0) {
-        clientGrid.innerHTML = '<div style="grid-column: 1/-1; font-size: 11px; color: var(--rose); text-align: center; padding: 10px;">На этот день у Артура нет свободных окон</div>';
-        document.getElementById('btnConfirmBooking').disabled = true;
-        document.getElementById('btnConfirmBooking').textContent = '🚫 Нет свободных окон';
+
+      if (openSlots.length === 0) {
+        clientGrid.innerHTML = '<div style="grid-column: 1/-1; font-size: 11px; color: var(--rose); text-align: center; padding: 10px;">На этот день у Артура выходной</div>';
+        selectedSlot = null;
       } else {
-        document.getElementById('btnConfirmBooking').disabled = false;
-        masterOpenSlots.forEach((slot, idx) => {
+        // Keep selectedSlot if still free, else pick first free
+        if (!selectedSlot || !freeSlots.includes(selectedSlot)) {
+          selectedSlot = freeSlots.length > 0 ? freeSlots[0] : null;
+        }
+
+        openSlots.forEach(slot => {
+          const isBooked = bookedTimes.includes(slot);
           const btn = document.createElement('button');
-          btn.className = `slot-pill ${idx === 0 ? 'selected' : ''}`;
+          btn.type = 'button';
           btn.dataset.slot = slot;
-          btn.textContent = slot;
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('#slotsGrid .slot-pill').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            updateBookingButton();
-          });
+
+          if (isBooked) {
+            btn.className = 'slot-pill closed';
+            btn.disabled = true;
+            btn.textContent = `${slot} 🔒`;
+            btn.title = 'Это время уже занято';
+          } else {
+            btn.className = `slot-pill ${slot === selectedSlot ? 'selected' : ''}`;
+            btn.textContent = slot;
+            btn.addEventListener('click', () => {
+              selectedSlot = slot;
+              document.querySelectorAll('#slotsGrid .slot-pill').forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              updateBookingButton();
+            });
+          }
           clientGrid.appendChild(btn);
         });
-        updateBookingButton();
       }
+      updateBookingButton();
 
-      // Master editor view: shows all potential slots so Artur can toggle
+      // 2. Master editor slots for activeMasterDate
+      const masterEditor = document.getElementById('masterSlotsEditor');
+      const masterOpen = scheduleByDate[activeMasterDate] || [];
+      const masterBooked = getBookedTimesForDate(activeMasterDate);
+
+      document.getElementById('quickScheduleInput').value = masterOpen.join(', ');
       masterEditor.innerHTML = '';
+
       ALL_POSSIBLE_SLOTS.forEach(slot => {
-        const isOpen = masterOpenSlots.includes(slot);
+        const isOpen = masterOpen.includes(slot);
+        const isBooked = masterBooked.includes(slot);
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = `slot-pill ${isOpen ? 'selected' : 'closed'}`;
-        btn.textContent = slot;
-        btn.title = isOpen ? 'Окно открыто (кликни, чтобы закрыть)' : 'Окно закрыто (кликни, чтобы открыть)';
+        btn.textContent = isBooked ? `${slot} 🔒` : slot;
+        btn.title = isBooked
+          ? 'Слот уже забронирован клиентом'
+          : isOpen ? 'Окно открыто (кликни, чтобы закрыть)' : 'Окно закрыто (кликни, чтобы открыть)';
+
         btn.addEventListener('click', () => {
-          if (masterOpenSlots.includes(slot)) {
-            masterOpenSlots = masterOpenSlots.filter(s => s !== slot);
-          } else {
-            masterOpenSlots.push(slot);
-            masterOpenSlots.sort();
+          if (isBooked) {
+            showToast('🔒 Слот занят', `На ${slot} уже есть запись клиента.`);
+            return;
           }
-          localStorage.setItem('artur_slots', JSON.stringify(masterOpenSlots));
-          document.getElementById('quickScheduleInput').value = masterOpenSlots.join(', ');
+          let arr = scheduleByDate[activeMasterDate] || [];
+          if (arr.includes(slot)) {
+            arr = arr.filter(s => s !== slot);
+          } else {
+            arr.push(slot);
+            arr.sort();
+          }
+          scheduleByDate[activeMasterDate] = arr;
+          saveState();
           renderAllSlots();
-          showToast('⚡ График обновлен', `Окно ${slot} ${masterOpenSlots.includes(slot) ? 'открыто' : 'закрыто'}`);
+          showToast('⚡ График обновлен', `${DATE_LABELS[activeMasterDate]}: окно ${slot} ${arr.includes(slot) ? 'открыто' : 'закрыто'}`);
         });
         masterEditor.appendChild(btn);
       });
@@ -1411,28 +1512,130 @@
       }
       const matches = text.match(/\b([01]?[0-9]|2[0-3]):[0-5][0-9]\b/g);
       if (matches && matches.length > 0) {
-        masterOpenSlots = Array.from(new Set(matches)).sort();
+        // Normalize HH:MM (e.g. 9:00 -> 09:00)
+        const normalized = matches.map(t => t.length === 4 ? '0' + t : t);
+        scheduleByDate[activeMasterDate] = Array.from(new Set(normalized)).sort();
       } else {
-        masterOpenSlots = ['12:00', '14:00', '16:00', '18:00'];
+        scheduleByDate[activeMasterDate] = ['12:00', '14:00', '16:00', '18:00'];
       }
-      localStorage.setItem('artur_slots', JSON.stringify(masterOpenSlots));
+      saveState();
       renderAllSlots();
-      showToast('✅ Окна применены', `Артур открыл ${masterOpenSlots.length} окон: ${masterOpenSlots.join(', ')}`);
+      showToast('✅ Окна применены', `${DATE_LABELS[activeMasterDate]}: открыто ${scheduleByDate[activeMasterDate].length} окон`);
     }
 
     function setDayOff() {
-      masterOpenSlots = [];
-      localStorage.setItem('artur_slots', JSON.stringify(masterOpenSlots));
-      document.getElementById('quickScheduleInput').value = '';
+      scheduleByDate[activeMasterDate] = [];
+      saveState();
       renderAllSlots();
-      showToast('🚫 Выходной', 'Все окна закрыты на этот день.');
+      showToast('🚫 Выходной', `${DATE_LABELS[activeMasterDate]}: все окна закрыты.`);
     }
 
     function updateBookingButton() {
-      const activeSlot = document.querySelector('#slotsGrid .slot-pill.selected')?.dataset.slot || '14:00';
+      const btn = document.getElementById('btnConfirmBooking');
       const activeService = document.querySelector('.service-item.selected');
       const price = activeService ? activeService.dataset.price : '4000';
-      document.getElementById('btnConfirmBooking').textContent = `⚡ Записаться на ${activeSlot} (${Number(price).toLocaleString('ru-RU')} ₽)`;
+
+      if (!selectedSlot) {
+        btn.disabled = true;
+        btn.textContent = '🚫 Нет свободных окон на этот день';
+      } else {
+        btn.disabled = false;
+        btn.textContent = `⚡ Записаться на ${selectedSlot} (${Number(price).toLocaleString('ru-RU')} ₽)`;
+      }
+    }
+
+    // Render Artur's Queue & Client Upcoming Bookings
+    function renderBookingsViews() {
+      // 1. Artur's Queue for activeMasterDate
+      const queueList = document.getElementById('arturQueueList');
+      const queueCount = document.getElementById('arturQueueCount');
+      document.getElementById('arturQueueDateLabel').textContent = DATE_LABELS[activeMasterDate];
+
+      const dayBookings = bookings
+        .filter(b => b.dateKey === activeMasterDate && b.status !== 'ОТМЕНЕНА')
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      queueCount.textContent = `${dayBookings.length} запис.`;
+      queueList.innerHTML = '';
+
+      if (dayBookings.length === 0) {
+        queueList.innerHTML = '<div style="font-size: 12px; color: var(--text-dim); text-align: center; padding: 10px;">На этот день записей пока нет.</div>';
+      } else {
+        dayBookings.forEach(b => {
+          const item = document.createElement('div');
+          item.className = `service-item ${b.clientHandle === clientProfile.handle ? 'selected' : ''}`;
+          const badgeClass = b.status === 'В КРЕСЛЕ' ? 'badge-gold' : b.status === 'ЗАВЕРШЕН' ? 'badge-dim' : 'badge-emerald';
+
+          item.innerHTML = `
+            <div class="service-left">
+              <div class="service-name">${b.clientName} <span style="color: var(--gold); font-size: 11px;">${b.clientHandle}</span></div>
+              <div class="service-desc">${b.serviceTitle} • ${b.time} (${Number(b.price).toLocaleString('ru-RU')} ₽)</div>
+              ${b.note ? `<div style="font-size: 10px; color: var(--sky); margin-top: 2px;">💬 ${b.note}</div>` : ''}
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+              <span class="badge ${badgeClass}">${b.status}</span>
+              ${b.status !== 'ЗАВЕРШЕН' ? `<button onclick="cancelBooking(${b.id}); event.stopPropagation();" style="background:none;border:none;color:var(--rose);font-size:10px;font-weight:700;cursor:pointer;">Отменить</button>` : ''}
+            </div>
+          `;
+          queueList.appendChild(item);
+        });
+      }
+
+      // 2. Client's Upcoming Bookings in Tab 4 (История)
+      const upcomingList = document.getElementById('upcomingBookingsList');
+      const upcomingBadge = document.getElementById('upcomingCountBadge');
+      const myBookings = bookings.filter(b => b.clientHandle === clientProfile.handle && b.status !== 'ОТМЕНЕНА' && b.status !== 'ЗАВЕРШЕН');
+
+      upcomingBadge.textContent = myBookings.length;
+      upcomingList.innerHTML = '';
+
+      if (myBookings.length === 0) {
+        upcomingList.innerHTML = '<div style="font-size: 12px; color: var(--text-dim);">Пока нет активных записей. Выбери время во вкладке «Запись»!</div>';
+      } else {
+        myBookings.forEach(b => {
+          const card = document.createElement('div');
+          card.style.cssText = 'background: #0b0d13; border: 1px solid rgba(16,185,129,0.4); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;';
+          card.innerHTML = `
+            <div>
+              <div style="font-size: 13px; font-weight: 800; color: #fff;">✂️ ${b.serviceTitle}</div>
+              <div style="font-size: 12px; color: var(--gold); font-weight: 700;">📅 ${DATE_LABELS[b.dateKey]} в ${b.time} • ${Number(b.price).toLocaleString('ru-RU')} ₽</div>
+              <div style="font-size: 10px; color: var(--text-dim);">📍 Партизанский 44 к10 («Ножницы»)</div>
+            </div>
+            <button onclick="cancelBooking(${b.id})" style="background: rgba(244,63,94,0.15); border: 1px solid var(--rose); color: var(--rose); padding: 5px 9px; border-radius: var(--radius-xs); font-size: 10px; font-weight: 800; cursor: pointer;">
+              Отменить
+            </button>
+          `;
+          upcomingList.appendChild(card);
+        });
+      }
+    }
+
+    function cancelBooking(id) {
+      const idx = bookings.findIndex(b => b.id === id);
+      if (idx !== -1) {
+        const removed = bookings[idx];
+        bookings.splice(idx, 1);
+        saveState();
+        renderAllSlots();
+        renderBookingsViews();
+        showToast('🗑️ Запись отменена', `Окно ${removed.time} (${DATE_LABELS[removed.dateKey]}) снова свободно!`);
+      }
+    }
+
+    function syncProfileToUI() {
+      document.getElementById('hairStyleInput').value = clientProfile.hairStyle;
+      document.getElementById('hairLengthSelect').value = clientProfile.hairLength;
+      document.getElementById('hairStructureSelect').value = clientProfile.hairStructure;
+      document.getElementById('beverageInput').value = clientProfile.beverage;
+      document.getElementById('vibeSelect').value = clientProfile.vibe;
+
+      document.querySelectorAll('#interestChips .chip-item').forEach(c => {
+        c.classList.toggle('active', clientProfile.interests.includes(c.textContent.trim()));
+      });
+
+      // Update Artur's Cheat Sheet live!
+      document.getElementById('cheatBeverageText').textContent = `${clientProfile.beverage} (налить перед посадкой!)`;
+      document.getElementById('cheatClientHairText').textContent = `${clientProfile.hairStyle} • ${clientProfile.vibe}`;
     }
 
     function copyLocation() {
@@ -1447,49 +1650,37 @@
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return;
         const ctx = new AudioContext();
-        
-        // Rev sound synthesis
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sawtooth';
-        
         const now = ctx.currentTime;
         osc.frequency.setValueAtTime(80, now);
         osc.frequency.exponentialRampToValueAtTime(320, now + 0.3);
         osc.frequency.exponentialRampToValueAtTime(140, now + 0.6);
         osc.frequency.exponentialRampToValueAtTime(450, now + 1.1);
         osc.frequency.exponentialRampToValueAtTime(120, now + 1.8);
-        
-        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.setValueAtTime(0.25, now);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 1.9);
-        
         osc.connect(gain);
         gain.connect(ctx.destination);
-        
         osc.start(now);
         osc.stop(now + 2.0);
-      } catch (e) {
-        console.warn('Audio not supported or blocked:', e);
-      }
+      } catch (e) {}
     }
 
-    // Screamer logic
     function triggerMotoScreamer() {
       playMotoSound();
       if (navigator.vibrate) {
         navigator.vibrate([100, 50, 200, 50, 400]);
       }
-      const screamer = document.getElementById('screamerOverlay');
-      screamer.classList.add('active');
+      document.getElementById('screamerOverlay').classList.add('active');
     }
 
     function dismissScreamer() {
-      const screamer = document.getElementById('screamerOverlay');
-      screamer.classList.remove('active');
-      showToast('💈 Запись зафиксирована!', 'Артур уже видит тебя в своей очереди!');
+      document.getElementById('screamerOverlay').classList.remove('active');
+      showToast('💈 Запись сохранена!', 'Можешь посмотреть её во вкладке «История» или в кабинете Артура.');
     }
 
-    // Tab switching
     function switchPane(paneId, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
       document.getElementById(paneId).classList.remove('hidden');
@@ -1499,7 +1690,6 @@
       document.getElementById('viewport').scrollTop = 0;
     }
 
-    // Role switcher
     function switchRole(role) {
       const btnClient = document.getElementById('btnRoleClient');
       const btnBarber = document.getElementById('btnRoleBarber');
@@ -1507,19 +1697,16 @@
       if (role === 'client') {
         btnClient.classList.add('active');
         btnBarber.classList.remove('active');
-        const bookingTab = document.querySelector('[data-pane="pane-booking"]');
-        switchPane('pane-booking', bookingTab);
+        switchPane('pane-booking', document.querySelector('[data-pane="pane-booking"]'));
         showToast('🧔 Клиент', 'Режим клиента: прайс ТаройHair, окна и запись.');
       } else {
         btnBarber.classList.add('active');
         btnClient.classList.remove('active');
-        const barberTab = document.querySelector('[data-pane="pane-barber"]');
-        switchPane('pane-barber', barberTab);
-        showToast('💈 Артур', 'Кабинет Тароя: управление окнами, шпаргалка перед креслом и диктофон!');
+        switchPane('pane-barber', document.querySelector('[data-pane="pane-barber"]'));
+        showToast('💈 Артур', 'Кабинет Тароя: управление окнами, шпаргалка и очередь записей!');
       }
     }
 
-    // Hair and Beverage Setters
     function setHair(val) {
       document.getElementById('hairStyleInput').value = val;
     }
@@ -1527,47 +1714,117 @@
       document.getElementById('beverageInput').value = val;
     }
 
-    // Toggle active chip style
-    document.querySelectorAll('.chip-item').forEach(chip => {
+    // Client Date Chips
+    document.querySelectorAll('#dateChips .chip-item').forEach(chip => {
       chip.addEventListener('click', () => {
-        if (chip.parentElement.id === 'dateChips') {
-          chip.parentElement.querySelectorAll('.chip-item').forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-        } else if (chip.parentElement.id === 'interestChips') {
-          chip.classList.toggle('active');
-        }
+        document.querySelectorAll('#dateChips .chip-item').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeClientDate = chip.dataset.date;
+        selectedSlot = null;
+        renderAllSlots();
+      });
+    });
+
+    // Master Date Chips
+    document.querySelectorAll('#masterDateChips .chip-item').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#masterDateChips .chip-item').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeMasterDate = chip.dataset.date;
+        renderAllSlots();
+        renderBookingsViews();
+      });
+    });
+
+    // Interest Chips
+    document.querySelectorAll('#interestChips .chip-item').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
       });
     });
 
     // Service selection
-    document.querySelectorAll('.service-item').forEach(item => {
+    document.querySelectorAll('#servicesStack .service-item').forEach(item => {
       item.addEventListener('click', () => {
-        document.querySelectorAll('.service-item').forEach(s => s.classList.remove('selected'));
+        document.querySelectorAll('#servicesStack .service-item').forEach(s => s.classList.remove('selected'));
         item.classList.add('selected');
         updateBookingButton();
       });
     });
 
-    // Booking Submission (triggers the Moto Screamer!)
+    // Booking Submission — ACTUALLY CREATES BOOKING & CLOSES SLOT!
     function submitBookingAction() {
-      const selectedSlot = document.querySelector('#slotsGrid .slot-pill.selected')?.dataset.slot || '14:00';
-      const service = document.querySelector('.service-item.selected')?.dataset.title || 'Стрижка мужская';
+      if (!selectedSlot) {
+        showToast('⚠️ Выбери время', 'На этот день свободных окон нет.');
+        return;
+      }
 
-      // 1. Fire the Screamer!
+      const bookedTimes = getBookedTimesForDate(activeClientDate);
+      if (bookedTimes.includes(selectedSlot)) {
+        showToast('🚫 Время уже занято', 'Выберите другой свободный слот.');
+        renderAllSlots();
+        return;
+      }
+
+      const serviceEl = document.querySelector('#servicesStack .service-item.selected');
+      const serviceTitle = serviceEl?.dataset.title || 'Стрижка мужская';
+      const price = Number(serviceEl?.dataset.price || 4000);
+      const note = document.getElementById('bookingNoteInput').value.trim();
+
+      const newBooking = {
+        id: Date.now(),
+        dateKey: activeClientDate,
+        time: selectedSlot,
+        clientName: clientProfile.name,
+        clientHandle: clientProfile.handle,
+        serviceTitle,
+        price,
+        hairStyle: clientProfile.hairStyle,
+        beverage: clientProfile.beverage,
+        note,
+        status: 'ОЖИДАЕТСЯ'
+      };
+
+      bookings.push(newBooking);
+      saveState();
+
+      // Sync master view date to show the newly created booking
+      activeMasterDate = activeClientDate;
+      document.querySelectorAll('#masterDateChips .chip-item').forEach(c => {
+        c.classList.toggle('active', c.dataset.date === activeMasterDate);
+      });
+
+      const bookedTime = selectedSlot;
+      document.getElementById('bookingNoteInput').value = '';
+
+      // Re-render slots (closes the slot!) and queues
+      renderAllSlots();
+      renderBookingsViews();
+
+      // Fire Screamer
       triggerMotoScreamer();
 
-      // 2. Simulated Telegram Push to Artur
+      // Push notification to Artur
       setTimeout(() => {
         showTelegramPush(
-          '💈 Новая запись в ТаройHair: Дев (@dev_customs)',
-          `Сегодня в ${selectedSlot} • ${service} (4 000 ₽)`,
-          '✂️ Стрижка: Шегги (не филировать челку, ножницы по бокам)\n☕ Напиток: Американо без сахара\n📍 Место: Партизанский 44 к10 («Ножницы»)\n💡 Крючок: «Дев, здорова! Ну как эндуро мотик, выкатывался?»'
+          `💈 Новая запись в ТаройHair: ${clientProfile.name} (${clientProfile.handle})`,
+          `${DATE_LABELS[activeClientDate]} в ${bookedTime} • ${serviceTitle} (${price.toLocaleString('ru-RU')} ₽)`,
+          `✂️ Стрижка: ${clientProfile.hairStyle}\n☕ Напиток: ${clientProfile.beverage}\n📍 Место: Партизанский 44 к10 («Ножницы»)`
         );
-      }, 1000);
+      }, 900);
     }
 
     function saveProfileNotification() {
-      showToast('✅ Анкета сохранена', 'Артур увидит пожелания в своей шпаргалке перед стрижкой!');
+      clientProfile.hairStyle = document.getElementById('hairStyleInput').value.trim() || 'Шегги';
+      clientProfile.hairLength = document.getElementById('hairLengthSelect').value;
+      clientProfile.hairStructure = document.getElementById('hairStructureSelect').value;
+      clientProfile.beverage = document.getElementById('beverageInput').value.trim() || '☕ Американо';
+      clientProfile.vibe = document.getElementById('vibeSelect').value;
+      clientProfile.interests = Array.from(document.querySelectorAll('#interestChips .chip-item.active')).map(c => c.textContent.trim());
+
+      saveState();
+      syncProfileToUI();
+      showToast('✅ Анкета сохранена', 'Артур сразу увидит твои обновления в шпаргалке!');
     }
 
     function scrollToPostCut() {
@@ -1624,19 +1881,16 @@
         showToast('⚠️ Внимание', 'Сначала надиктуйте заметку или нажмите «Тестовая заметка»');
         return;
       }
-      
       document.getElementById('postCutTech').value = 
         'Шегги: на макушке убрали 2 см ножницами, виски мягкие за ушами, челку не филировать. Укладка: текстурирующий солевой спрей + матовая глина.';
       document.getElementById('postCutConv').value = 
         'Купил эндуро мотоцикл, планирует поездку в Сочи в следующем месяце. Запустил конвейер роликов.';
       document.getElementById('postCutNext').value = 'Через 3–4 недели';
-
       showToast('✨ ИИ всё разложил!', 'Технические параметры и личные темы разделены по полям.');
     }
 
     function saveVisitAction() {
       showToast('🎉 Стрижка зафиксирована!', 'Досье Дева обновлено. Следующий визит пройдет безупречно!');
-      
       const historyList = document.getElementById('historyList');
       const newCard = document.createElement('div');
       newCard.style.cssText = 'background: #0b0d13; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 6px;';
@@ -1700,7 +1954,9 @@
 
     // Init on load
     document.addEventListener('DOMContentLoaded', () => {
+      syncProfileToUI();
       renderAllSlots();
+      renderBookingsViews();
     });
   </script>
 </body>
